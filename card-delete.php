@@ -1,0 +1,1 @@
+<?php require 'includes/authorization.php';require_login();require 'includes/db.php';role('Admin');post_only();try{$s=$pdo->prepare('DELETE FROM GIFTCARD WHERE cardId=?');$s->execute([$_POST['id']??0]);}catch(PDOException $e){http_response_code(409);exit('Cannot delete a card with redemption history.');}go('card-list.php');
